@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090910">
+  <title>KROOSHTIKTOK</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">KROOSH<span>TIKTOK</span></div>
+      <button class="round" id="soundBtn" aria-label="Звук">♫</button>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div class="feed" id="feed">
+          <article class="video" data-demo="1">
+            <div class="demo-art art-one"><div class="orb"></div><strong>ТВОЙ МОМЕНТ<br><em>ТВОЯ ЛЕНТА</em></strong><small>KROOSHTIKTOK</small></div>
+            <div class="video-caption"><b>@kroosh_demo</b><p>Добро пожаловать в KROOSHTIKTOK ✨</p><span>#первыйролик #kroosh</span></div>
+            <div class="actions"><button class="like">♡<small>Нравится</small></button><button class="comment">▢<small>Коммент.</small></button><button class="share">↗<small>Поделиться</small></button></div>
+          </article>
+          <article class="video" data-demo="2">
+            <div class="demo-art art-two"><div class="frog">🐸</div><strong>KROOSH<br><em>STYLE</em></strong><small>ПОКАЖИ СВОЙ СТИЛЬ</small></div>
+            <div class="video-caption"><b>@frog_style</b><p>Какой стиль ника выберешь ты? 🐸</p><span>#krooshstyle</span></div>
+            <div class="actions"><button class="like">♡<small>Нравится</small></button><button class="comment">▢<small>Коммент.</small></button><button class="share">↗<small>Поделиться</small></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="search" class="screen">
+        <div class="content">
+          <h1>Поиск</h1>
+          <input id="searchInput" placeholder="Ищи авторов и видео">
+          <p class="muted">Популярное в KROOSHTIKTOK</p>
+          <div class="tags"><span>#kroosh</span><span>#волейбол</span><span>#юмор</span><span>#игры</span></div>
+          <div id="searchResults" class="notice">Пока здесь демонстрационные видео.</div>
+        </div>
+      </section>
+
+      <section id="create" class="screen">
+        <div class="content">
+          <h1>Создать видео</h1>
+          <p class="muted">Выбери ролик с устройства. Для съёмки камерой потребуется отдельное подключение камеры и серверной загрузки.</p>
+          <label class="upload">
+            <span class="upload-icon">＋</span>
+            <b>Выбрать видео</b>
+            <small>MP4 / MOV — предварительный просмотр</small>
+            <input id="videoPicker" type="file" accept="video/*" hidden>
+          </label>
+          <video id="preview" controls playsinline hidden></video>
+          <input id="captionInput" maxlength="120" placeholder="Добавь описание и #хэштеги">
+          <button class="primary" id="publishBtn" disabled>Опубликовать (демо)</button>
+          <p class="muted tiny">Сейчас публикация работает только в этом окне-прототипе. Для общей ленты всем пользователям понадобится сервер и хранилище видео.</p>
+        </div>
+      </section>
+
+      <section id="inbox" class="screen">
+        <div class="content">
+          <h1>Входящие</h1>
+          <div class="empty">💬<b>Пока сообщений нет</b><span>Здесь появятся уведомления и сообщения.</span></div>
+        </div>
+      </section>
+
+      <section id="profile" class="screen">
+        <div class="content">
+          <div class="cover"></div>
+          <div class="profile-head">
+            <div class="avatar" id="avatar">🐸</div>
+            <div><h2 id="profileName">Твой профиль</h2><p class="muted" id="profileHandle">@kroosh_user</p></div>
+          </div>
+          <button class="outline" id="editProfile">Редактировать профиль</button>
+          <div class="stats"><div><b>0</b><span>Видео</span></div><div><b>0</b><span>Подписчики</span></div><div><b>0</b><span>Подписки</span></div></div>
+          <h3>Мои видео</h3>
+          <div id="myVideos" class="my-videos"><div class="empty-tile">Здесь будут твои ролики</div></div>
+          <h3>KROOSH STYLE</h3>
+          <div class="styles">
+            <button data-style="frog" class="style-card frog-style">🐸 Лягушка</button>
+            <button data-style="neon" class="style-card neon-style">💜 Неон</button>
+            <button data-style="rainbow" class="style-card rainbow-style">🌈 Радуга</button>
+            <button data-style="gold" class="style-card gold-style">👑 Золото</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom">
+      <button class="nav active" data-screen="home"><span>⌂</span><small>Главная</small></button>
+      <button class="nav" data-screen="search"><span>⌕</span><small>Поиск</small></button>
+      <button class="nav create-nav" data-screen="create"><span>＋</span><small>Создать</small></button>
+      <button class="nav" data-screen="inbox"><span>▢</span><small>Входящие</small></button>
+      <button class="nav" data-screen="profile"><span>♙</span><small>Профиль</small></button>
+    </nav>
+  </div>
+  <div class="modal" id="profileModal">
+    <div class="modal-card"><h2>Настроить профиль</h2><input id="nameInput" maxlength="24" placeholder="Твоё имя"><input id="handleInput" maxlength="20" placeholder="Ник без @"><div class="modal-buttons"><button class="outline" id="cancelEdit">Отмена</button><button class="primary" id="saveEdit">Сохранить</button></div></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
